@@ -55,7 +55,9 @@ This mirrors real-world ML: hyperparameter tuning, A/B testing and drug discover
 |---|---|---|
 | 1 | F1, F4, F5, F6, F8 | F5 jumped from 1,089 to 2,980 at the x3/x4 boundary |
 | 2 | F1, F3, F4, F6, F7 | F4 turned positive (+0.70); the linear-model step on F8 failed |
-| 3 | pending | Queries submitted 13 Dec 2026 |
+| 3 | F1, F2, F5, F7, F8 | F1 jumped to 0.020; F5 reached 4,440 at the corner (0, 1, 1, 1) |
+| 4 | F1, F6, F8 | NN-gradient steps lifted F1 from 0.020 to 0.854 and gave F6 a new best; F5 repeat confirmed no noise |
+| 5 | pending | Queries submitted |
 
 ## 6. Repository structure
 
@@ -65,10 +67,12 @@ bbo-capstone/
 ├── bbo_week1.py     # Round 1 query generator
 ├── bbo_week2.py     # Round 2 query generator
 ├── bbo_week3.py     # Round 3 query generator
+├── bbo_week4.py     # Round 4 query generator
+├── bbo_week5.py     # Round 5 query generator
+├── nn_week4.py      # NN surrogate ensemble, input gradients, classifier comparison
 └── reflections/     # weekly strategy write-ups
 ```
 
 **Data:** the starting observations are provided by the programme and are not included in this repository. Each script expects them in `data/function_k/initial_inputs.npy` and `initial_outputs.npy`, with my weekly results appended as `new_inputs.npy` and `new_outputs.npy`.
 
-**Run:** `python bbo_week3.py --data data` prints one portal-ready query per function.
-
+**Run:** `python bbo_week5.py --data data` prints one portal-ready query per function.
